@@ -31,13 +31,8 @@ export default function Dashboard({
   const [resetModalOpen, setResetModalOpen] = useState(false);
 
   const totalDays = groups.length;
-  const totalParts = totalDays * 3;
-  const doneParts = groups.reduce(
-    (sum, g) => sum + [1, 2, 3].filter((p) => getPartProgress(g.day, p).testDone).length,
-    0
-  );
   const completedDays = groups.filter((g) => isDayComplete(g.day)).length;
-  const overallPct = Math.round((doneParts / totalParts) * 100);
+  const overallPct = Math.round((completedDays / totalDays) * 100);
 
   const handleDayClick = (day) => {
     if (isDayLocked(day)) {
@@ -88,7 +83,7 @@ export default function Dashboard({
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
             <span style={{ fontSize: 13, color: PALETTE.textMuted }}>Overall Progress</span>
             <span style={{ fontSize: 13, fontWeight: 700, color: PALETTE.accentLight }}>
-              {doneParts}/{totalParts} parts done
+              {completedDays}/{totalDays} days done
             </span>
           </div>
           <div style={{ background: "#1A1A2A", borderRadius: 8, height: 8, overflow: "hidden" }}>
@@ -103,7 +98,7 @@ export default function Dashboard({
             />
           </div>
           <div style={{ fontSize: 11, color: PALETTE.textDim, marginTop: 6 }}>
-            {completedDays}/{totalDays} days complete · {totalDays * 30} total words
+            {overallPct}% complete · {totalDays * 30} total words
           </div>
         </div>
       </div>

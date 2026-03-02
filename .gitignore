@@ -35,3 +35,6 @@ pnpm-debug.log*
 
 # Local Netlify/Vercel
 .netlify/
+
+# Session continuity doc
+GreVoc.md
