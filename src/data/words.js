@@ -33,8 +33,13 @@ import day29 from "./day29.js";
 import day30 from "./day30.js";
 import day31 from "./day31.js";
 import day32 from "./day32.js";
+import day33 from "./day33.js";
+import day34 from "./day34.js";
+import day35 from "./day35.js";
+import day36 from "./day36.js";
+import day37 from "./day37.js";
 
-export const GREG_MAT_GROUPS = [day1, day2, day3, day4, day5, day6, day7, day8, day9, day10, day11, day12, day13, day14, day15, day16, day17, day18, day19, day20, day21, day22, day23, day24, day25, day26, day27, day28, day29, day30, day31, day32];
+export const GREG_MAT_GROUPS = [day1, day2, day3, day4, day5, day6, day7, day8, day9, day10, day11, day12, day13, day14, day15, day16, day17, day18, day19, day20, day21, day22, day23, day24, day25, day26, day27, day28, day29, day30, day31, day32, day33, day34, day35, day36, day37];
 
 export const TOTAL_DAYS = GREG_MAT_GROUPS.length;
 export const TOTAL_WORDS = GREG_MAT_GROUPS.reduce(
