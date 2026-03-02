@@ -1,3 +1,6 @@
+import { useState } from "react";
+import ConfirmModal from "./ConfirmModal";
+
 const PALETTE = {
   bg: "#0D0D14",
   card: "#13131F",
@@ -25,6 +28,8 @@ export default function DayView({
   onResetDay,
   onBack,
 }) {
+  const [resetModalOpen, setResetModalOpen] = useState(false);
+
   const { day, parts } = groupData;
   const complete = isDayComplete(day);
 
@@ -63,7 +68,7 @@ export default function DayView({
           ← Dashboard
         </button>
         <button
-          onClick={onResetDay}
+          onClick={() => setResetModalOpen(true)}
           style={{
             background: "none",
             border: `1px solid #3A1A1A`,
@@ -73,6 +78,7 @@ export default function DayView({
             fontWeight: 600,
             cursor: "pointer",
             padding: "6px 14px",
+            fontFamily: "inherit",
           }}
         >
           Reset Day
@@ -88,6 +94,15 @@ export default function DayView({
             : "Complete each test to unlock the next part."}
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={resetModalOpen}
+        title={`Reset Day ${day}?`}
+        message={`Are you sure you want to reset Day ${day}? All progress, scores, and unlocks for this day will be cleared.`}
+        confirmLabel="Yes, Reset"
+        onConfirm={() => { setResetModalOpen(false); onResetDay(); }}
+        onCancel={() => setResetModalOpen(false)}
+      />
 
       {/* Part cards */}
       {parts.map((p) => {

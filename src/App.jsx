@@ -81,7 +81,12 @@ export default function App() {
   const isDayComplete = (day) => {
     const dp = progress.dayProgress?.[day];
     if (!dp) return false;
-    return [1, 2, 3].every((p) => dp[p]?.testDone);
+    return [1, 2, 3].every((p) => dp[p]?.studied && dp[p]?.testDone);
+  };
+
+  const isDayLocked = (day) => {
+    if (day === 1) return false;
+    return !isDayComplete(day - 1);
   };
 
   // --- State updaters ---
@@ -128,7 +133,11 @@ export default function App() {
   // --- Navigation ---
 
   const goToDashboard = () => setView("dashboard");
-  const goToDay = (day) => { setSelectedDay(day); setView("day"); };
+  const goToDay = (day) => {
+    if (isDayLocked(day)) return; // hard navigation guard
+    setSelectedDay(day);
+    setView("day");
+  };
   const goToDayView = () => setView("day");
   const goToStudy = (day, part) => { setSelectedDay(day); setSelectedPart(part); setView("study"); };
   const goToQuiz = (day, part) => { setSelectedDay(day); setSelectedPart(part); setView("quiz"); };
@@ -145,11 +154,7 @@ export default function App() {
         isDayComplete={isDayComplete}
         onStudy={(part) => goToStudy(selectedDay, part)}
         onTest={(part) => goToQuiz(selectedDay, part)}
-        onResetDay={() => {
-          if (window.confirm(`Reset all progress for Day ${selectedDay}? This cannot be undone.`)) {
-            resetDay(selectedDay);
-          }
-        }}
+        onResetDay={() => resetDay(selectedDay)}
         onBack={goToDashboard}
       />
     );
@@ -219,14 +224,11 @@ export default function App() {
       groups={GREG_MAT_GROUPS}
       progress={progress}
       isDayComplete={isDayComplete}
+      isDayLocked={isDayLocked}
       isPartLocked={isPartLocked}
       getPartProgress={getPartProgress}
       onSelectDay={goToDay}
-      onReset={() => {
-        if (window.confirm("Reset all progress? This cannot be undone.")) {
-          resetAll();
-        }
-      }}
+      onReset={resetAll}
     />
   );
 }
